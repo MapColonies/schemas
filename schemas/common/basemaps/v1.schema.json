@@ -1,0 +1,188 @@
+{
+  "$id": "https://mapcolonies.com/common/basemaps/v1",
+  "title": "basemaps",
+  "description": "Generated from the @map-colonies/app-shared Zod schemas by basemap-management - do not edit by hand.",
+  "type": "object",
+  "properties": {
+    "basemaps": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string",
+            "minLength": 1
+          },
+          "thumbnail": {
+            "type": "object",
+            "properties": {
+              "url": {
+                "type": "string"
+              }
+            },
+            "required": ["url"],
+            "additionalProperties": false,
+            "description": "A persisted thumbnail reference. The binary image itself lives in data-service (uploaded via catalog-web-app-bff); only its URL is part of the Basemap configuration."
+          },
+          "isCurrent": {
+            "type": "boolean",
+            "description": "At most one Basemap may have isCurrent=true. Default for the Cesium map viewer."
+          },
+          "isForPreview": {
+            "type": "boolean",
+            "description": "At most one Basemap may have isForPreview=true. Default for OpenLayers preview viewers. Independent of isCurrent."
+          },
+          "layers": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "type": "string"
+                },
+                "order": {
+                  "type": "integer",
+                  "minimum": 0,
+                  "description": "Zero-based rendering order of this layer among the Basemap's layers; lower values render first (bottom)."
+                },
+                "opacity": {
+                  "type": "number",
+                  "minimum": 0,
+                  "maximum": 1,
+                  "description": "Layer opacity, from 0 (fully transparent) to 1 (fully opaque)."
+                },
+                "shouldBeUsedInModelDraping": {
+                  "type": "boolean",
+                  "description": "Only meaningful for layer sources eligible for 3D model draping."
+                },
+                "source": {
+                  "anyOf": [
+                    {
+                      "type": "object",
+                      "properties": {
+                        "type": {
+                          "type": "string",
+                          "const": "CATALOG_RESOURCE"
+                        },
+                        "domain": {
+                          "type": "string",
+                          "const": "RASTER",
+                          "description": "Catalog domain of a catalog resource. Only RASTER is currently supported (VECTOR is future scope)."
+                        },
+                        "uniqueness": {
+                          "type": "object",
+                          "properties": {
+                            "productId": {
+                              "type": "string",
+                              "description": "Raster catalog product id"
+                            },
+                            "productType": {
+                              "type": "string",
+                              "description": "Raster product type (wire values as in @map-colonies/types, e.g. Orthophoto)",
+                              "enum": [
+                                "Orthophoto",
+                                "OrthophotoHistory",
+                                "OrthophotoBest",
+                                "RasterMap",
+                                "RasterMapBest",
+                                "RasterAid",
+                                "RasterAidBest",
+                                "RasterVector",
+                                "RasterVectorBest"
+                              ]
+                            }
+                          },
+                          "required": ["productId", "productType"],
+                          "additionalProperties": false,
+                          "description": "Identifies a raster catalog product by productId + productType. This is also the persisted/portable identity - there is no environment-specific id."
+                        }
+                      },
+                      "required": ["type", "domain", "uniqueness"],
+                      "additionalProperties": false,
+                      "description": "A catalog resource reference, persisted and exported as one."
+                    },
+                    {
+                      "type": "object",
+                      "properties": {
+                        "type": {
+                          "type": "string",
+                          "const": "EXTERNAL"
+                        },
+                        "details": {
+                          "type": "object",
+                          "properties": {
+                            "protocol": {
+                              "type": "string",
+                              "description": "Serving protocol of an external layer. The supported values come from the shared imagery protocol list (WMS, WMTS, XYZ, OSM, MAPBOX_STYLE, BING_MAPS).",
+                              "enum": ["WMS", "WMTS", "XYZ", "OSM", "MAPBOX_STYLE", "BING_MAPS"]
+                            },
+                            "name": {
+                              "type": "string"
+                            },
+                            "url": {
+                              "type": "string"
+                            },
+                            "extras": {
+                              "type": "object",
+                              "properties": {},
+                              "additionalProperties": true,
+                              "description": "Provider-specific extra fields not covered by protocol/name/url (e.g. WMTS/XYZ options)"
+                            }
+                          },
+                          "required": ["protocol", "name", "url"],
+                          "additionalProperties": false,
+                          "description": "Configuration for an externally-served layer. `protocol`/`name`/`url` are the only interpreted fields; additional provider-specific keys are accepted and stored as-is."
+                        }
+                      },
+                      "required": ["type", "details"],
+                      "additionalProperties": false,
+                      "description": "An externally-served layer (not a catalog resource), persisted and exported as one."
+                    }
+                  ]
+                }
+              },
+              "required": ["id", "order", "opacity", "source"],
+              "additionalProperties": false
+            }
+          },
+          "id": {
+            "type": "string"
+          }
+        },
+        "required": ["name", "thumbnail", "isCurrent", "isForPreview", "layers", "id"],
+        "additionalProperties": false,
+        "description": "A persisted Basemap: the write shape (name/thumbnail/isCurrent/isForPreview/layers) plus its server-assigned id."
+      },
+      "allOf": [
+        {
+          "contains": {
+            "type": "object",
+            "properties": {
+              "isCurrent": {
+                "const": true
+              }
+            },
+            "required": ["isCurrent"]
+          },
+          "minContains": 0,
+          "maxContains": 1
+        },
+        {
+          "contains": {
+            "type": "object",
+            "properties": {
+              "isForPreview": {
+                "const": true
+              }
+            },
+            "required": ["isForPreview"]
+          },
+          "minContains": 0,
+          "maxContains": 1
+        }
+      ]
+    }
+  },
+  "required": ["basemaps"],
+  "additionalProperties": false
+}
