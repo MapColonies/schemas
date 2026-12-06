@@ -559,6 +559,14 @@
       "category": "common",
       "version": 1,
       "degree": 6
+    },
+    {
+      "id": "https://mapcolonies.com/common/basemaps/v1",
+      "label": "basemaps",
+      "path": "common/basemaps",
+      "category": "common",
+      "version": 1,
+      "degree": 0
     }
   ],
   "edges": [
