@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.30.0](https://github.com/MapColonies/schemas/compare/v1.29.0...v1.30.0) (2026-12-06)
+
+
+### Features
+
+* add basemaps schema ([#207](https://github.com/MapColonies/schemas/issues/207)) ([57ece63](https://github.com/MapColonies/schemas/commit/57ece6349d0241c836869c39adce512667978edb))
+
 ## [1.29.0](https://github.com/MapColonies/schemas/compare/v1.28.0...v1.29.0) (2026-10-29)
 
 
