@@ -1,0 +1,25 @@
+{
+  "$id": "https://mapcolonies.com/vector/vector-history/v1",
+  "type": "object",
+  "title": "vectorHistorySchemaV1",
+  "description": "Vector's history service schema",
+  "allOf": [
+    {
+      "$ref": "https://mapcolonies.com/common/boilerplate/v3"
+    },
+    {
+      "$ref": "#/definitions/databases"
+    }
+  ],
+  "definitions": {
+    "databases": {
+      "type": "object",
+      "required": ["db"],
+      "properties": {
+        "db": {
+          "$ref": "https://mapcolonies.com/common/db/full/v3"
+        }
+      }
+    }
+  }
+}
